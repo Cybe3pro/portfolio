@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<title>Hilary Portfolio</title>
+
+<style>
+/* ---- Color Variables ---- */
+:root {
+  --primary: #087772;
+  --primary-dark: #065a5a;
+  --bg: #f5f5f5;
+  --hero-bg: #e0f2f1;
+  --text: #222;
+  --muted: #555;
+  --shadow: rgba(0,0,0,0.1);
+}
+
+/* --- General Styles --- */
+body { 
+  margin:0; 
+  font-family: Arial, sans-serif; 
+  background-color: var(--bg); 
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+/* --- Navigation --- */
+nav { 
+  background-color: var(--primary); 
+  color:white; 
+  padding:15px 30px; 
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+  box-shadow: 0 2px 6px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a { 
+  color:white; 
+  text-decoration:none; 
+  margin-left:25px; 
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover { 
+  color: var(--hero-bg);
+}
+
+/* --- Hero Section --- */
+.hero { 
+  display:flex; 
+  flex-wrap:wrap; 
+  align-items:center; 
+  padding:60px 20px; 
+  background-color: var(--hero-bg); 
+}
+
+.hero-text { 
+  flex:1 1 400px; 
+}
+
+.hero-text h1 { 
+  margin-bottom:20px; 
+  font-size: 2.5rem; 
+}
+
+.hero-text p { 
+  margin-bottom:12px; 
+  line-height: 1.6; 
+  color:var(--muted);
+}
+
+.hero-image { 
+  flex:1 1 300px; 
+  text-align:center; 
+}
+
+.hero-image img { 
+  max-width:80%; 
+  border-radius:10px; 
+  box-shadow: 0 6px 12px var(--shadow);
+  transition: transform 0.3s;
+}
+
+.hero-image img:hover {
+  transform: scale(1.05);
+}
+
+/* --- Project Cards --- */
+.projects { 
+  padding:40px 20px; 
+  display:flex; 
+  gap:25px; 
+  flex-wrap:wrap; 
+  justify-content:center; 
+}
+
+.project-card { 
+  border:1px solid #ccc; 
+  padding:20px; 
+  border-radius:10px; 
+  flex:1 1 30%; 
+  min-width:250px; 
+  box-sizing:border-box; 
+  background-color:#fff; 
+  text-align:center; 
+  box-shadow:0 4px 8px var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px var(--shadow);
+}
+
+.project-card a { 
+  display:inline-block; 
+  margin-top:12px; 
+  padding:10px 16px; 
+  background-color:var(--primary); 
+  color:white; 
+  text-decoration:none; 
+  border-radius:5px; 
+  transition: background-color 0.3s;
+}
+
+.project-card a:hover { 
+  background-color:var(--primary-dark); 
+}
+
+h3 { 
+  color: var(--primary);
+}
+
+/* --- Skills Section --- */
+.skills ul { 
+  max-width:600px; 
+  margin:20px auto; 
+  padding:0; 
+  list-style-type:none; 
+  text-align:left;
+}
+
+.skills li {
+  padding:6px 0;
+}
+
+/* Gallery */
+.gallery {
+  padding: 50px 20px;
+  text-align: center;
+  background-color: #f5f5f5;
+}
+
+.gallery h2 {
+  color: #087772;
+  margin-bottom: 30px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* Modal */
+.image-modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.image-modal img {
+  max-width: 90%;
+  max-height: 70%;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+#modalCaption {
+  color: #fff;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 35px;
+  color: #fff;
+  cursor: pointer;
+}
+
+
+/* --- Footer --- */
+footer { 
+  text-align:center; 
+  padding:20px; 
+  background-color:var(--primary); 
+  color:white; 
+  margin-top:40px;
+}
+
+/* --- Responsive --- */
+@media (max-width:768px){
+  .hero { 
+    flex-direction:column; 
+    text-align:center; 
+  }
+  .hero-image{ 
+    margin-top:25px; 
+  }
+  nav a { 
+    margin-left:15px;
+  }
+  .projects { 
+    flex-direction:column; 
+    align-items:center;
+  }
+  .project-card { 
+    flex:1 1 90%; 
+  }
+}
+.contact-icon {
+    color: var(--primary);
+    transition: transform 0.3s, color 0.3s;
+}
+
+.contact-icon:hover {
+    color: var(--primary-dark);
+    transform: scale(1.2);
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="hero" class="hero">
+    <div class="hero-text">
+        <h1>Welcome to Hilary's Portfolio</h1>
+        <p>Aspiring software developer from Kenya.</p>
+        <p>Passionate about building innovative solutions.</p>
+        <p>Let's connect and create something amazing.</p>
+    </div>
+    <div class="hero-image">
+        <img src="htech.jpg" alt="Hilary Alubiri">
+    </div>
+</section>
+
+<!-- Projects Section -->
+<h2 id="projects" style="text-align:center; margin-top:40px;">Specialities</h2>
+<section class="projects">
+    <div class="project-card">
+        <h3><u>Programming</u></h3>
+        <p>I program in Python, Java.</p>
+        <p>I create systems including chatbots and automation tools.</p>
+    </div>
+
+    <div class="project-card">
+        <h3><u>Web Design</u></h3>
+        <p>I build portals, dashboards, portfolios, and more.</p>
+        <p>I use HTML, CSS, JavaScript, Django, and Figma for UI demos.</p>
+    </div>
+
+    <div class="project-card">
+        <h3><u>Mobile App Development</u></h3>
+        <p>I create Android, PC, and iOS applications.</p>
+        <p>I use Kotlin, Java, and Swift.</p>    
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="skills">
+    <div class="project-card">
+        <h2 style="text-align:center;">Skills</h2>
+        <ul>
+            <li>• Programming Languages: Python, JavaScript, Java</li>
+            <li>• Web Development: HTML, CSS, React</li>
+            <li>• Databases: MySQL, MongoDB</li>
+            <li>• Version Control: Git, GitHub</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Image Gallery Section -->
+<section class="gallery">
+  <h2>Project Gallery</h2>
+
+  <div class="gallery-grid">
+    <img src="htech.jpg" alt="Web Dashboard" onclick="openModal(this)">
+    <img src="testing.png" alt="Mobile App UI" onclick="openModal(this)">
+    <img src="dashborad.png" alt="Portfolio Design" onclick="openModal(this)">
+    <img src="home page.png" alt="System Interface" onclick="openModal(this)">
+  </div>
+</section>
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+  <span class="close-modal" onclick="closeModal()">&times;</span>
+  <img id="modalImg">
+  <p id="modalCaption"></p>
+</div>
+
+
+<!-- Contact Section -->
+<section id="contact" style="padding:40px 20px; text-align:center;">
+    <h2 style="color: var(--primary); margin-bottom:20px;">Contact Me</h2>
+    <p>Reach me via the platforms below:</p>
+    <div class="contact-icons" style="margin-top:20px; display:flex; justify-content:center; gap:30px; font-size:32px;">
+        <!-- Twitter -->
+        <a href="https://twitter.com/@25Y18R1A12L9I8H" target="_blank" class="contact-icon">
+            <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://linkedin.com/in/hilalubiri@gmail.com" target="_blank" class="contact-icon">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/1GiSCMEy7g/" target="_blank" class="contact-icon">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <!-- Email / Outlook -->
+        <a href="mailto:hilalubiri01@outlook.com" class="contact-icon">
+            <i class="fas fa-envelope"></i>
+        </a>
+        <!-- GitHub -->
+        <a href="https://github.com/CYB3RPRO" target="_blank" class="contact-icon">
+            <i class="fab fa-github"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Add Font Awesome CDN in <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<!-- Optional: Add hover effect in your CSS -->
+<style>
+.contact-icon {
+    color: var(--primary);
+    transition: transform 0.3s, color 0.3s;
+}
+
+.contact-icon:hover {
+    color: var(--primary-dark);
+    transform: scale(1.2);
+}
+</style>
+
+
+<!-- Footer -->
+<footer>© 2025 Hilary Portfolio | All Rights Reserved</footer>
+<script>
+function openModal(img) {
+  const modal = document.getElementById("imageModal");
+  const modalImg = document.getElementById("modalImg");
+  const caption = document.getElementById("modalCaption");
+
+  modal.style.display = "flex";
+  modalImg.src = img.src;
+  caption.textContent = img.alt;
+}
+
+function closeModal() {
+  document.getElementById("imageModal").style.display = "none";
+}
+
+// Close modal when clicking outside image
+document.getElementById("imageModal").addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+
+</body>
+</html>
